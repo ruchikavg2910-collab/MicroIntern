@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Applications | MicroIntern</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #aab6cb;
+}
+
+/* Stats */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #9eacc2;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+}
+
+/* Applications */
+
+.application-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.application-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.application-info h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.company {
+    color: #aab6cb;
+    margin-bottom: 14px;
+}
+
+.details {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: #bdc9db;
+    font-size: 14px;
+}
+
+/* Status */
+
+.status {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.pending {
+    background: #3b321b;
+    color: #f4c95d;
+}
+
+.accepted {
+    background: #163b2d;
+    color: #73e0ad;
+}
+
+.rejected {
+    background: #412329;
+    color: #ff8b96;
+}
+
+.completed {
+    background: #202f4c;
+    color: #8da7ff;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.buttons a {
+    display: inline-block;
+    padding: 11px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.view-btn {
+    border: 1px solid #465675;
+    color: white;
+}
+
+.submit-btn {
+    background: #6687ff;
+    color: white;
+}
+
+/* Empty state */
+
+.empty-state {
+    display: none;
+    background: #121d32;
+    border: 1px solid #273852;
+    padding: 50px 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.empty-state h2 {
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #aab6cb;
+    margin-bottom: 20px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #6687ff;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Responsive */
+
+@media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .application-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/explore-projects">Explore</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>My Applications 📋</h1>
+
+        <p>Track your micro-internship applications and progress.</p>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Applications</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Accepted</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2>0</h2>
+        </div>
+
+    </div>
+
+    <!-- Applications -->
+
+    <div class="application-list">
+
+        <!-- Application 1 -->
+
+        <div class="application-card">
+
+            <div class="application-info">
+
+                <h2>Landing Page Development</h2>
+
+                <p class="company">🏢 Nova Digital</p>
+
+                <div class="details">
+                    <span>📅 Applied: 20 Nov 2026</span>
+                    <span>💰 ₹3,000</span>
+                    <span>⏳ 2 Weeks</span>
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="status pending">Pending Review</span>
+
+                <div class="buttons">
+                    <a href="/project-details/1" class="view-btn">
+                        View Project
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Application 2 -->
+
+        <div class="application-card">
+
+            <div class="application-info">
+
+                <h2>Sales Data Analysis</h2>
+
+                <p class="company">🏢 DataSphere</p>
+
+                <div class="details">
+                    <span>📅 Applied: 18 Nov 2026</span>
+                    <span>💰 ₹2,500</span>
+                    <span>⏳ 3 Weeks</span>
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="status accepted">Accepted</span>
+
+                <div class="buttons">
+                    <a href="/project-details/2" class="view-btn">
+                        View Project
+                    </a>
+
+                    <a href="/submit-work/2" class="submit-btn">
+                        Submit Work
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Application 3 -->
+
+        <div class="application-card">
+
+            <div class="application-info">
+
+                <h2>Mobile App UI Design</h2>
+
+                <p class="company">🏢 Pixel Studio</p>
+
+                <div class="details">
+                    <span>📅 Applied: 15 Nov 2026</span>
+                    <span>💰 ₹1,500</span>
+                    <span>⏳ 1 Week</span>
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="status rejected">Rejected</span>
+
+                <div class="buttons">
+                    <a href="/project-details/3" class="view-btn">
+                        View Project
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Application 4 -->
+
+        <div class="application-card">
+
+            <div class="application-info">
+
+                <h2>AI Chatbot Research</h2>
+
+                <p class="company">🏢 TechNova Labs</p>
+
+                <div class="details">
+                    <span>📅 Applied: 10 Nov 2026</span>
+                    <span>💰 ₹5,000</span>
+                    <span>⏳ 1 Month</span>
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="status completed">Completed</span>
+
+                <div class="buttons">
+                    <a href="/project-details/4" class="view-btn">
+                        View Project
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div class="empty-state" id="emptyState">
+
+        <h2>No Applications Yet</h2>
+
+        <p>
+            You haven't applied for any projects yet.
+            Start exploring opportunities today!
+        </p>
+
+        <a href="/explore-projects" class="explore-btn">
+            Explore Projects
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

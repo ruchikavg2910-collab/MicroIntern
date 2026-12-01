@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Accounts | MicroIntern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1557c0;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin: 12px 0 25px;
+            line-height: 1.6;
+        }
+
+        .account-card {
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .account-card h3 {
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        .account-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .info {
+            background: #eef4ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 13px;
+            margin-top: 20px;
+            background: #1769e0;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .button:hover {
+            background: #0f55bd;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #1769e0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">👤</div>
+
+        <h1>Manage Accounts</h1>
+
+        <p class="subtitle">
+            Manage your MicroIntern accounts and account security.
+        </p>
+
+        <div class="account-card">
+            <h3>Account Management</h3>
+
+            <p>
+                You can manage your account settings,
+                review your account information and
+                securely delete your account.
+            </p>
+        </div>
+
+        <div class="info">
+            🔐 Your account information is private.
+            Account deletion is permanent and cannot be undone.
+        </div>
+
+        <a href="/delete-account" class="button">
+            Manage / Delete My Account
+        </a>
+
+        <a href="/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

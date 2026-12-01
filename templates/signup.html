@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | MicroIntern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .option {
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            border-color: #4f46e5;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(79,70,229,0.12);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .option h2 {
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .option p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .business .button {
+            background: #111827;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+        }
+
+        .login a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">Micro<span>Intern</span></div>
+
+        <div class="heading">
+            <h1>Create Your Account</h1>
+            <p>Choose how you want to join MicroIntern</p>
+        </div>
+
+        <div class="options">
+
+            <!-- STUDENT OPTION -->
+
+            <a href="/student-signup" class="option">
+
+                <div class="icon">🎓</div>
+
+                <h2>I'm a Student</h2>
+
+                <p>
+                    Discover real-world projects, gain practical experience,
+                    improve your skills and build your professional portfolio.
+                </p>
+
+                <span class="button">Join as Student →</span>
+
+            </a>
+
+
+            <!-- BUSINESS OPTION -->
+
+            <a href="/business-signup" class="option business">
+
+                <div class="icon">🏢</div>
+
+                <h2>I'm a Business</h2>
+
+                <p>
+                    Find talented students, post real projects,
+                    connect with young professionals and grow your business.
+                </p>
+
+                <span class="button">Join as Business →</span>
+
+            </a>
+
+        </div>
+
+        <div class="login">
+            Already have an account?
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

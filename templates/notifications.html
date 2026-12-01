@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notifications | MicroIntern</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #aab6cb;
+}
+
+.mark-all-btn {
+    background: transparent;
+    color: #829cff;
+    border: 1px solid #344867;
+    padding: 11px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Stats */
+
+.notification-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: #121d32;
+    border: 1px solid #273852;
+    padding: 17px 22px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.stat-box p {
+    color: #9eacc2;
+    margin-bottom: 8px;
+}
+
+.stat-box h2 {
+    font-size: 24px;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    background: #121d32;
+    color: #cbd5e1;
+    border: 1px solid #273852;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #6687ff;
+    color: white;
+    border-color: #6687ff;
+}
+
+/* Notification cards */
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.notification {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    transition: 0.2s;
+}
+
+.notification:hover {
+    border-color: #455c80;
+}
+
+.notification.unread {
+    background: #15233b;
+    border-left: 4px solid #6687ff;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    background: #1e2c45;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.notification-content p {
+    color: #aab6cb;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.time {
+    color: #71819a;
+    font-size: 13px;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.notification-actions a {
+    color: #91aaff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.unread-dot {
+    width: 9px;
+    height: 9px;
+    background: #6687ff;
+    border-radius: 50%;
+    margin-top: 5px;
+}
+
+/* Empty State */
+
+.empty-state {
+    display: none;
+    text-align: center;
+    background: #121d32;
+    border: 1px solid #273852;
+    padding: 50px 20px;
+    border-radius: 13px;
+}
+
+.empty-state h2 {
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #aab6cb;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .notification {
+        padding: 17px;
+    }
+
+    .icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div>
+
+            <h1>Notifications 🔔</h1>
+
+            <p>Stay updated with your projects and applications.</p>
+
+        </div>
+
+        <button class="mark-all-btn" onclick="markAllRead()">
+            Mark All as Read
+        </button>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="notification-stats">
+
+        <div class="stat-box">
+
+            <p>Total Notifications</p>
+
+            <h2 id="totalCount">6</h2>
+
+        </div>
+
+        <div class="stat-box">
+
+            <p>Unread Notifications</p>
+
+            <h2 id="unreadCount">4</h2>
+
+        </div>
+
+    </div>
+
+    <!-- Filters -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            onclick="filterNotifications('all', this)"
+        >
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterNotifications('unread', this)"
+        >
+            Unread
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterNotifications('read', this)"
+        >
+            Read
+        </button>
+
+    </div>
+
+    <!-- Notifications -->
+
+    <div class="notification-list" id="notificationList">
+
+        <!-- Notification 1 -->
+
+        <div class="notification unread" data-status="unread">
+
+            <div class="icon">🎉</div>
+
+            <div class="notification-content">
+
+                <h3>Application Accepted!</h3>
+
+                <p>
+                    Your application for <strong>Sales Data Analysis</strong>
+                    has been accepted by DataSphere.
+                    You can now start working on your project.
+                </p>
+
+                <span class="time">2 hours ago</span>
+
+                <div class="notification-actions">
+
+                    <a href="/submit-work/2">View Project →</a>
+
+                </div>
+
+            </div>
+
+            <div class="unread-dot"></div>
+
+        </div>
+
+        <!-- Notification 2 -->
+
+        <div class="notification unread" data-status="unread">
+
+            <div class="icon">📨</div>
+
+            <div class="notification-content">
+
+                <h3>New Application Received</h3>
+
+                <p>
+                    Rahul Sharma has applied for your
+                    <strong>Landing Page Development</strong> project.
+                </p>
+
+                <span class="time">5 hours ago</span>
+
+                <div class="notification-actions">
+
+                    <a href="/manage-applications">Review Application →</a>
+
+                </div>
+
+            </div>
+
+            <div class="unread-dot"></div>
+
+        </div>
+
+        <!-- Notification 3 -->
+
+        <div class="notification unread" data-status="unread">
+
+            <div class="icon">🔄</div>
+
+            <div class="notification-content">
+
+                <h3>Revision Requested</h3>
+
+                <p>
+                    The business has requested changes to your submitted work.
+                    Review their feedback and update your project.
+                </p>
+
+                <span class="time">Yesterday</span>
+
+                <div class="notification-actions">
+
+                    <a href="/submit-work/1">Update Submission →</a>
+
+                </div>
+
+            </div>
+
+            <div class="unread-dot"></div>
+
+        </div>
+
+        <!-- Notification 4 -->
+
+        <div class="notification unread" data-status="unread">
+
+            <div class="icon">🚀</div>
+
+            <div class="notification-content">
+
+                <h3>New Project Opportunity</h3>
+
+                <p>
+                    A new <strong>AI Chatbot Research</strong> micro-internship
+                    is available. Explore the opportunity and apply.
+                </p>
+
+                <span class="time">Yesterday</span>
+
+                <div class="notification-actions">
+
+                    <a href="/explore-projects">Explore Projects →</a>
+
+                </div>
+
+            </div>
+
+            <div class="unread-dot"></div>
+
+        </div>
+
+        <!-- Notification 5 -->
+
+        <div class="notification" data-status="read">
+
+            <div class="icon">✅</div>
+
+            <div class="notification-content">
+
+                <h3>Project Completed</h3>
+
+                <p>
+                    Your AI Chatbot Research project has been marked
+                    as completed successfully.
+                </p>
+
+                <span class="time">2 days ago</span>
+
+                <div class="notification-actions">
+
+                    <a href="/skill-analysis">View Skill Analysis →</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Notification 6 -->
+
+        <div class="notification" data-status="read">
+
+            <div class="icon">📋</div>
+
+            <div class="notification-content">
+
+                <h3>Application Submitted</h3>
+
+                <p>
+                    Your application for <strong>Mobile App UI Design</strong>
+                    has been submitted successfully.
+                </p>
+
+                <span class="time">3 days ago</span>
+
+                <div class="notification-actions">
+
+                    <a href="/my-applications">View Applications →</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div class="empty-state" id="emptyState">
+
+        <h2>No Notifications Found</h2>
+
+        <p>You're all caught up!</p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Filter Notifications
+
+function filterNotifications(filter, button) {
+
+    const notifications =
+        document.querySelectorAll(".notification");
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    let visibleCount = 0;
+
+    notifications.forEach(notification => {
+
+        const status = notification.dataset.status;
+
+        if (
+            filter === "all" ||
+            status === filter
+        ) {
+
+            notification.style.display = "flex";
+            visibleCount++;
+
+        } else {
+
+            notification.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("emptyState").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+// Mark one notification as read when clicked
+
+document.querySelectorAll(".notification.unread").forEach(notification => {
+
+    notification.addEventListener("click", function() {
+
+        this.classList.remove("unread");
+
+        this.dataset.status = "read";
+
+        const dot = this.querySelector(".unread-dot");
+
+        if (dot) {
+            dot.remove();
+        }
+
+        updateCounts();
+
+    });
+
+});
+
+// Mark All Read
+
+function markAllRead() {
+
+    document.querySelectorAll(".notification.unread").forEach(notification => {
+
+        notification.classList.remove("unread");
+
+        notification.dataset.status = "read";
+
+        const dot = notification.querySelector(".unread-dot");
+
+        if (dot) {
+            dot.remove();
+        }
+
+    });
+
+    updateCounts();
+
+}
+
+// Update Statistics
+
+function updateCounts() {
+
+    const total =
+        document.querySelectorAll(".notification").length;
+
+    const unread =
+        document.querySelectorAll(".notification.unread").length;
+
+    document.getElementById("totalCount").textContent = total;
+
+    document.getElementById("unreadCount").textContent = unread;
+
+}
+
+updateCounts();
+
+</script>
+
+</body>
+</html>

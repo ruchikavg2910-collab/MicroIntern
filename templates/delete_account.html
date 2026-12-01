@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account | MicroIntern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .delete-box {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        button, .cancel {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+
+        .cancel {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="delete-box">
+
+        <div class="icon">🗑️</div>
+
+        <h1>Delete Account?</h1>
+
+        <p>
+            Are you sure you want to permanently delete
+            your MicroIntern account?
+        </p>
+
+        <div class="warning">
+            Warning: This action cannot be undone.
+            Your account information will be deleted.
+        </div>
+
+        <form method="POST">
+            <button type="submit"
+                onclick="return confirm('Are you absolutely sure you want to delete your account?')">
+                Permanently Delete Account
+            </button>
+        </form>
+
+        <a href="/dashboard" class="cancel">Cancel</a>
+
+    </div>
+
+</body>
+</html>

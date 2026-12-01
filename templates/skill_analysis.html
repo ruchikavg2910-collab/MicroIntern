@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skill Analysis | MicroIntern</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+/* Header */
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #aab6cb;
+    line-height: 1.6;
+}
+
+/* Overview */
+
+.overview {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.card-title {
+    color: #aab6cb;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Score */
+
+.score-card {
+    text-align: center;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 10px solid #6687ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto;
+    background: #182641;
+}
+
+.score-circle h2 {
+    font-size: 38px;
+}
+
+.score-label {
+    color: #8da7ff;
+    font-weight: bold;
+}
+
+.score-card p {
+    color: #aab6cb;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Stats */
+
+.stat-card h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #aab6cb;
+    line-height: 1.6;
+}
+
+/* Skills */
+
+.skills-section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.skill-item {
+    margin-bottom: 24px;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.skill-header span:first-child {
+    font-weight: bold;
+}
+
+.skill-header span:last-child {
+    color: #8da7ff;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #263550;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: #6687ff;
+    border-radius: 20px;
+}
+
+/* Verified Skills */
+
+.verified-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.verified-skill {
+    background: #163b2d;
+    border: 1px solid #236347;
+    color: #73e0ad;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* AI Analysis */
+
+.ai-card {
+    background: linear-gradient(135deg, #182641, #121d32);
+    border: 1px solid #354b70;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.ai-card h2 {
+    color: #91aaff;
+    margin-bottom: 15px;
+}
+
+.ai-card p {
+    color: #c5d0e1;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.analysis-points {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.analysis-point {
+    background: #0b1120;
+    padding: 15px;
+    border-radius: 9px;
+    border-left: 3px solid #6687ff;
+    color: #c5d0e1;
+    line-height: 1.6;
+}
+
+/* Recommendations */
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.recommendation-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.recommendation-card h3 {
+    margin-bottom: 12px;
+}
+
+.recommendation-card p {
+    color: #aab6cb;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.recommendation-card ul {
+    padding-left: 20px;
+    color: #c5d0e1;
+}
+
+.recommendation-card li {
+    margin-bottom: 9px;
+}
+
+/* Projects */
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.project-item h3 {
+    margin-bottom: 8px;
+}
+
+.project-item p {
+    color: #aab6cb;
+    font-size: 14px;
+}
+
+.project-badge {
+    background: #163b2d;
+    color: #73e0ad;
+    padding: 9px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Footer Button */
+
+.back-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 20px;
+    background: #6687ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+}
+
+/* Responsive */
+
+@media(max-width: 850px) {
+
+    .overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .score-card {
+        grid-column: span 2;
+    }
+
+    .recommendations {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .score-card {
+        grid-column: auto;
+    }
+
+    .project-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/explore-projects">Explore</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>My Skill Analysis 🧠</h1>
+
+        <p>
+            Track your skills, discover your strengths, and improve your
+            professional abilities through verified real-world projects.
+        </p>
+
+    </div>
+
+    <!-- Overview -->
+
+    <div class="overview">
+
+        <!-- Score -->
+
+        <div class="card score-card">
+
+            <p class="card-title">Overall Skill Score</p>
+
+            <div class="score-circle">
+
+                <h2>78</h2>
+
+            </div>
+
+            <div class="score-label">
+                Good Progress 🚀
+            </div>
+
+            <p>Your skills are growing through practical experience.</p>
+
+        </div>
+
+        <!-- Projects -->
+
+        <div class="card stat-card">
+
+            <p class="card-title">Verified Projects</p>
+
+            <h2>4</h2>
+
+            <p>Projects successfully completed and reviewed.</p>
+
+        </div>
+
+        <!-- Skills -->
+
+        <div class="card stat-card">
+
+            <p class="card-title">Skills Developed</p>
+
+            <h2>8</h2>
+
+            <p>Skills demonstrated through project work.</p>
+
+        </div>
+
+    </div>
+
+    <!-- Skill Progress -->
+
+    <div class="card skills-section">
+
+        <h2 class="section-heading">Skill Progress 📊</h2>
+
+        <div class="skill-item">
+
+            <div class="skill-header">
+                <span>Python</span>
+                <span>85%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:85%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill-item">
+
+            <div class="skill-header">
+                <span>Web Development</span>
+                <span>78%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:78%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill-item">
+
+            <div class="skill-header">
+                <span>Data Analysis</span>
+                <span>72%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:72%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill-item">
+
+            <div class="skill-header">
+                <span>UI/UX Design</span>
+                <span>65%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:65%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill-item">
+
+            <div class="skill-header">
+                <span>Problem Solving</span>
+                <span>80%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" style="width:80%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Verified Skills -->
+
+    <div class="card skills-section">
+
+        <h2 class="section-heading">Verified Skills ✅</h2>
+
+        <p style="color:#aab6cb; margin-bottom:20px; line-height:1.7;">
+
+            Skills demonstrated through completed projects and business reviews.
+
+        </p>
+
+        <div class="verified-skills">
+
+            <span class="verified-skill">✓ Python</span>
+
+            <span class="verified-skill">✓ HTML & CSS</span>
+
+            <span class="verified-skill">✓ Flask</span>
+
+            <span class="verified-skill">✓ Data Analysis</span>
+
+            <span class="verified-skill">✓ Problem Solving</span>
+
+            <span class="verified-skill">✓ Research</span>
+
+        </div>
+
+    </div>
+
+    <!-- AI Skill Analysis -->
+
+    <div class="ai-card">
+
+        <h2>🤖 AI-Assisted Skill Analysis</h2>
+
+        <p>
+            Based on your completed projects, demonstrated skills,
+            and practical experience, here's your skill development analysis.
+        </p>
+
+        <div class="analysis-points">
+
+            <div class="analysis-point">
+
+                <strong>💪 Your Strength:</strong>
+
+                Python and problem-solving skills show strong development
+                through practical project experience.
+
+            </div>
+
+            <div class="analysis-point">
+
+                <strong>📈 Improvement Area:</strong>
+
+                Focus on improving UI/UX design principles and
+                frontend development skills.
+
+            </div>
+
+            <div class="analysis-point">
+
+                <strong>🎯 Recommended Next Step:</strong>
+
+                Work on an advanced full-stack project involving
+                database integration and API development.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recommendations -->
+
+    <h2 class="section-heading">Recommended Skills to Learn 📚</h2>
+
+    <div class="recommendations">
+
+        <div class="recommendation-card">
+
+            <h3>🌐 Advanced Web Development</h3>
+
+            <p>
+                Strengthen your frontend and backend development
+                abilities to build complete applications.
+            </p>
+
+            <ul>
+
+                <li>JavaScript</li>
+                <li>REST APIs</li>
+                <li>Database Integration</li>
+                <li>Full Stack Development</li>
+
+            </ul>
+
+        </div>
+
+        <div class="recommendation-card">
+
+            <h3>📊 Advanced Data Analytics</h3>
+
+            <p>
+                Improve your ability to analyze data and create
+                meaningful insights.
+            </p>
+
+            <ul>
+
+                <li>Advanced Pandas</li>
+                <li>Data Visualization</li>
+                <li>Power BI</li>
+                <li>Statistical Analysis</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Completed Projects -->
+
+    <h2 class="section-heading">Projects Contributing to Your Skills 🏆</h2>
+
+    <div class="project-list">
+
+        <div class="project-item">
+
+            <div>
+
+                <h3>AI Chatbot Research</h3>
+
+                <p>Python · Flask · AI</p>
+
+            </div>
+
+            <span class="project-badge">Verified</span>
+
+        </div>
+
+        <div class="project-item">
+
+            <div>
+
+                <h3>Sales Data Analysis</h3>
+
+                <p>Python · Pandas · Excel</p>
+
+            </div>
+
+            <span class="project-badge">Verified</span>
+
+        </div>
+
+        <div class="project-item">
+
+            <div>
+
+                <h3>Landing Page Development</h3>
+
+                <p>HTML · CSS · JavaScript</p>
+
+            </div>
+
+            <span class="project-badge">Verified</span>
+
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

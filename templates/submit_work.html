@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Submit Work | MicroIntern</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #aab6cb;
+}
+
+/* Project Card */
+
+.project-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.project-card h2 {
+    margin-bottom: 15px;
+}
+
+.project-details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #b9c5d8;
+    font-size: 14px;
+}
+
+/* Form */
+
+.form-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.form-card h2 {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+}
+
+label span {
+    color: #ff8585;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    background: #0b1120;
+    color: white;
+    border: 1px solid #33445f;
+    border-radius: 9px;
+    padding: 13px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #6687ff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #78869e;
+}
+
+/* Tips */
+
+.tips {
+    background: #192943;
+    border: 1px solid #2b4568;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.tips h3 {
+    color: #91aaff;
+    margin-bottom: 12px;
+}
+
+.tips ul {
+    padding-left: 20px;
+    color: #c1cee0;
+}
+
+.tips li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.submit-btn {
+    background: #6687ff;
+    color: white;
+    flex: 1;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #263550;
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 9px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/my-applications">My Applications</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Submit Your Work 🚀</h1>
+
+        <p>Showcase your work and submit your completed micro-internship project.</p>
+
+    </div>
+
+    <!-- Project Information -->
+
+    <div class="project-card">
+
+        <h2>Landing Page Development</h2>
+
+        <div class="project-details">
+
+            <span>🏢 Nova Digital</span>
+            <span>💰 ₹3,000</span>
+            <span>⏳ 2 Weeks</span>
+
+        </div>
+
+    </div>
+
+    <!-- Tips -->
+
+    <div class="tips">
+
+        <h3>📌 Before submitting</h3>
+
+        <ul>
+
+            <li>Make sure your project is completed.</li>
+
+            <li>Check that your GitHub or project link is accessible.</li>
+
+            <li>Explain what you developed and the technologies used.</li>
+
+            <li>Include any important information for the reviewer.</li>
+
+        </ul>
+
+    </div>
+
+    <!-- Submission Form -->
+
+    <div class="form-card">
+
+        <h2>Project Submission Form</h2>
+
+        <form action="/submit-work/1" method="POST">
+
+            <div class="form-group">
+
+                <label>Project Title</label>
+
+                <input
+                    type="text"
+                    value="Landing Page Development"
+                    readonly
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="submission_link">
+                    Project Link <span>*</span>
+                </label>
+
+                <input
+                    type="url"
+                    id="submission_link"
+                    name="submission_link"
+                    placeholder="https://github.com/username/project"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="technologies">
+                    Technologies Used <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="technologies"
+                    name="technologies"
+                    placeholder="HTML, CSS, JavaScript, Python..."
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="description">
+                    Work Description <span>*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe what you completed, the features you implemented, and how your project works..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notes">Additional Notes</label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    placeholder="Any additional information for the reviewer..."
+                ></textarea>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="submit-btn">
+                    Submit Final Work
+                </button>
+
+                <a href="/dashboard" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Profile | MicroIntern</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+.navbar {
+    background: #111827;
+    color: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    color: #818cf8;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #64748b;
+}
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.company-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.company-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 18px;
+    background: #6366f1;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.company-top p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.progress-section {
+    margin-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 12px;
+    width: 100%;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 20px;
+}
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.form-card h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.save-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #4f46e5;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .profile-card, .form-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>MicroIntern</h2>
+    <a href="/dashboard">← Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Business Profile</h1>
+        <p>Create your company profile and connect with talented students.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="company-top">
+
+            <div class="company-avatar">
+                {{ business.company_name[0]|upper if business and business.company_name else 'B' }}
+            </div>
+
+            <div>
+                <h2>{{ business.company_name if business and business.company_name else 'Your Company' }}</h2>
+                <p>{{ business.industry if business and business.industry else 'Business / Organization' }}</p>
+                <p>{{ business.location if business and business.location else 'Add your business location' }}</p>
+            </div>
+
+        </div>
+
+        <div class="progress-section">
+
+            <div class="progress-info">
+                <strong>Profile Completion</strong>
+                <strong>{{ completion }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="form-card">
+
+        <h2>Company Information</h2>
+        <p class="subtitle">Tell students about your organization.</p>
+
+        <form method="POST" action="/business-profile">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name"
+                    value="{{ business.company_name if business and business.company_name else '' }}"
+                    placeholder="Enter company name">
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input type="text" name="industry"
+                    value="{{ business.industry if business and business.industry else '' }}"
+                    placeholder="e.g. IT, Marketing, Education">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" name="contact_person"
+                    value="{{ business.contact_person if business and business.contact_person else '' }}"
+                    placeholder="Enter contact person name">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" name="contact_email"
+                    value="{{ business.contact_email if business and business.contact_email else '' }}"
+                    placeholder="company@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" name="website"
+                    value="{{ business.website if business and business.website else '' }}"
+                    placeholder="https://www.example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location"
+                    value="{{ business.location if business and business.location else '' }}"
+                    placeholder="City, State">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Company Description</label>
+                    <textarea name="description"
+                    placeholder="Tell us about your company, what you do, and the kind of projects you offer...">{{ business.description if business and business.description else '' }}</textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">Save Business Profile</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

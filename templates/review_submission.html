@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Review Submission | MicroIntern</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #aab6cb;
+}
+
+/* Cards */
+
+.card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 14px;
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* Student */
+
+.student-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.student-details h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.student-details p {
+    color: #aab6cb;
+    margin-bottom: 8px;
+}
+
+.student-badge {
+    background: #1d2d49;
+    border: 1px solid #354b70;
+    color: #92aaff;
+    padding: 10px 15px;
+    border-radius: 9px;
+}
+
+/* Project */
+
+.project-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #b9c5d8;
+}
+
+.project-info span {
+    background: #1e2c45;
+    padding: 10px 13px;
+    border-radius: 8px;
+}
+
+/* Technologies */
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech {
+    background: #1d2d49;
+    border: 1px solid #354b70;
+    padding: 9px 14px;
+    border-radius: 8px;
+    color: #b8c9ff;
+}
+
+/* Description */
+
+.description {
+    color: #c5d0e1;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* Submission Link */
+
+.submission-link {
+    display: block;
+    background: #0b1120;
+    border: 1px solid #354b70;
+    padding: 15px;
+    border-radius: 9px;
+    color: #88a3ff;
+    text-decoration: none;
+    word-break: break-all;
+    margin-top: 10px;
+}
+
+/* Review Form */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+textarea,
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #0b1120;
+    color: white;
+    border: 1px solid #33445f;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+    border-color: #6687ff;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #78869e;
+}
+
+/* Rating */
+
+.rating-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-options label {
+    background: #1e2c45;
+    border: 1px solid #344867;
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.rating-options input {
+    width: auto;
+    margin-right: 7px;
+}
+
+/* Buttons */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.actions button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.approve-btn {
+    background: #159765;
+    color: white;
+}
+
+.revision-btn {
+    background: #d99a2b;
+    color: white;
+}
+
+.reject-btn {
+    background: #a94452;
+    color: white;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #aab6cb;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/manage-applications">Applications</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Review Submission 🔍</h1>
+
+        <p>Evaluate the submitted work and provide feedback to the student.</p>
+
+    </div>
+
+    <!-- Student Details -->
+
+    <div class="card">
+
+        <h2>Student Information</h2>
+
+        <div class="student-info">
+
+            <div class="student-details">
+
+                <h3>Aditya Singh</h3>
+
+                <p>📧 aditya.student@email.com</p>
+
+                <p>🎓 BCA Student</p>
+
+                <p>📅 Submitted: 25 November 2026</p>
+
+            </div>
+
+            <div class="student-badge">
+                Submission Under Review
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Project Information -->
+
+    <div class="card">
+
+        <h2>Project Information</h2>
+
+        <div class="project-info">
+
+            <span>🤖 AI Chatbot Research</span>
+
+            <span>🏢 TechNova Labs</span>
+
+            <span>💰 ₹5,000</span>
+
+            <span>⏳ 1 Month</span>
+
+        </div>
+
+    </div>
+
+    <!-- Submitted Work -->
+
+    <div class="card">
+
+        <h2>Submitted Work</h2>
+
+        <p style="color:#aab6cb; margin-bottom:12px;">
+            Student Project Link
+        </p>
+
+        <a
+            href="https://github.com/"
+            target="_blank"
+            class="submission-link"
+        >
+            🔗 https://github.com/
+        </a>
+
+        <br><br>
+
+        <h3 style="margin-bottom:15px;">Technologies Used</h3>
+
+        <div class="technologies">
+
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">Machine Learning</span>
+            <span class="tech">AI</span>
+
+        </div>
+
+        <br><br>
+
+        <h3 style="margin-bottom:12px;">Work Description</h3>
+
+        <div class="description">
+
+            Developed an AI-based chatbot using Python and Flask.
+            Implemented user interaction functionality and designed
+            a simple interface for communication.
+
+            The project demonstrates basic chatbot functionality,
+            user interaction and backend integration.
+
+        </div>
+
+        <br><br>
+
+        <h3 style="margin-bottom:12px;">Additional Notes</h3>
+
+        <div class="description">
+
+            Project tested successfully. All major functionalities
+            are working as expected.
+
+        </div>
+
+    </div>
+
+    <!-- Review Form -->
+
+    <div class="card">
+
+        <h2>Project Evaluation</h2>
+
+        <form action="/review-submission/1" method="POST">
+
+            <!-- Score -->
+
+            <div class="form-group">
+
+                <label for="score">Project Score</label>
+
+                <select name="score" id="score" required>
+
+                    <option value="">Select Score</option>
+                    <option value="1">1 / 5 - Poor</option>
+                    <option value="2">2 / 5 - Below Average</option>
+                    <option value="3">3 / 5 - Average</option>
+                    <option value="4">4 / 5 - Good</option>
+                    <option value="5">5 / 5 - Excellent</option>
+
+                </select>
+
+            </div>
+
+            <!-- Feedback -->
+
+            <div class="form-group">
+
+                <label for="feedback">Feedback for Student</label>
+
+                <textarea
+                    id="feedback"
+                    name="feedback"
+                    placeholder="Write constructive feedback about the student's work..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <!-- Decision -->
+
+            <div class="form-group">
+
+                <label for="decision">Final Decision</label>
+
+                <select name="decision" id="decision" required>
+
+                    <option value="">Select Decision</option>
+                    <option value="approved">Approve Project</option>
+                    <option value="revision">Request Revision</option>
+                    <option value="rejected">Reject Submission</option>
+
+                </select>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="approve-btn"
+                    onclick="setDecision('approved')"
+                >
+                    ✓ Approve
+                </button>
+
+                <button
+                    type="submit"
+                    class="revision-btn"
+                    onclick="setDecision('revision')"
+                >
+                    ↻ Request Revision
+                </button>
+
+                <button
+                    type="submit"
+                    class="reject-btn"
+                    onclick="setDecision('rejected')"
+                >
+                    ✕ Reject
+                </button>
+
+            </div>
+
+        </form>
+
+        <a href="/manage-applications" class="back-btn">
+            ← Back to Applications
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function setDecision(value) {
+    document.getElementById("decision").value = value;
+}
+
+</script>
+
+</body>
+</html>

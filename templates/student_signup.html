@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | MicroIntern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #4f46e5;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4f46e5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: #4f46e5;
+            border: none;
+            color: white;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #4338ca;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+        }
+
+        .bottom a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">Micro<span>Intern</span></div>
+
+    <h1>Student Registration 🎓</h1>
+
+    <p class="subtitle">
+        Create your student account and start building real-world experience.
+    </p>
+
+    <form action="/student-signup" method="POST">
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="field">
+                <label>Password *</label>
+                <input type="password" name="password" placeholder="Create password" required minlength="8">
+            </div>
+
+            <div class="field">
+                <label>Confirm Password *</label>
+                <input type="password" name="confirm_password" placeholder="Confirm password" required minlength="8">
+            </div>
+
+        </div>
+
+
+        <h3 class="section-title">Academic Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>College / University *</label>
+                <input type="text" name="college" placeholder="College name" required>
+            </div>
+
+            <div class="field">
+                <label>Course *</label>
+                <select name="course" required>
+                    <option value="">Select Course</option>
+                    <option>BCA</option>
+                    <option>B.Tech</option>
+                    <option>BBA</option>
+                    <option>BA</option>
+                    <option>B.Sc</option>
+                    <option>B.Com</option>
+                    <option>MCA</option>
+                    <option>MBA</option>
+                    <option>M.Tech</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Branch / Specialization</label>
+                <input type="text" name="branch" placeholder="e.g. Computer Science">
+            </div>
+
+            <div class="field">
+                <label>Current Year *</label>
+                <select name="year" required>
+                    <option value="">Select Year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                    <option>Postgraduate</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Current Semester</label>
+                <select name="semester">
+                    <option value="">Select Semester</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Graduation Year *</label>
+                <input type="number" name="graduation_year" placeholder="e.g. 2027" min="2020" max="2040" required>
+            </div>
+
+            <div class="field">
+                <label>Student ID (Optional)</label>
+                <input type="text" name="student_id" placeholder="College ID">
+            </div>
+
+        </div>
+
+
+        <h3 class="section-title">Skills & Interests</h3>
+
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>Your Skills *</label>
+                <input type="text" name="skills" placeholder="Python, SQL, HTML, Data Analysis..." required>
+            </div>
+
+            <div class="field full">
+                <label>Areas of Interest *</label>
+                <input type="text" name="interests" placeholder="Web Development, AI, Marketing..." required>
+            </div>
+
+            <div class="field">
+                <label>Experience Level *</label>
+                <select name="experience" required>
+                    <option value="">Select Level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <h3 class="section-title">Professional Links</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>GitHub Profile</label>
+                <input type="url" name="github" placeholder="https://github.com/">
+            </div>
+
+            <div class="field">
+                <label>LinkedIn Profile</label>
+                <input type="url" name="linkedin" placeholder="https://linkedin.com/">
+            </div>
+
+            <div class="field full">
+                <label>Portfolio Link</label>
+                <input type="url" name="portfolio" placeholder="Your portfolio website">
+            </div>
+
+        </div>
+
+
+        <button type="submit" class="submit-btn">
+            Create Student Account
+        </button>
+
+    </form>
+
+    <div class="bottom">
+        Already registered?
+        <a href="/login">Login</a>
+        <br><br>
+        <a href="/signup">← Back to Signup</a>
+    </div>
+
+</div>
+
+</body>
+</html>

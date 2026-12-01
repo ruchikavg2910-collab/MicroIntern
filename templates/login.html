@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MicroIntern</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1557c0;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #1769e0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f55bd;
+        }
+
+        .signup {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        a {
+            color: #1769e0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h1>Welcome Back</h1>
+        <p>Login to your MicroIntern account</p>
+
+        <form method="POST" action="/login">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+
+<div class="password-box">
+    <input
+        type="password"
+        name="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        required
+    >
+
+    <button type="button" onclick="toggleLoginPassword()" class="toggle-password">
+        👁
+    </button>
+</div>
+
+<script>
+function toggleLoginPassword() {
+    const password = document.getElementById("loginPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+</script>
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="/signup">Create Account</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Project Details | MicroIntern</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #91aaff;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.project-box {
+    background: #121d32;
+    border: 1px solid #283954;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.project-header {
+    padding: 35px;
+    border-bottom: 1px solid #293954;
+}
+
+.category {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #202f4c;
+    color: #8da7ff;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.project-header h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.company {
+    color: #aab6cb;
+    font-size: 16px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    padding: 35px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #8da7ff;
+}
+
+.section p {
+    color: #bdc9db;
+    line-height: 1.8;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    padding: 9px 13px;
+    background: #1b2940;
+    color: #c6d3e8;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.info-card {
+    background: #0b1120;
+    border: 1px solid #293954;
+    padding: 25px;
+    border-radius: 15px;
+    height: fit-content;
+}
+
+.info-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #263550;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item small {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.info-item strong {
+    font-size: 16px;
+}
+
+.stipend {
+    color: #7ee0b5;
+    font-size: 24px !important;
+}
+
+.apply-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: #6687ff;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.apply-btn:hover {
+    background: #4f70e8;
+}
+
+@media(max-width: 750px) {
+    .content {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .project-header {
+        padding: 25px;
+    }
+
+    .project-header h1 {
+        font-size: 27px;
+    }
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/explore-projects">Explore</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <a href="/explore-projects" class="back-link">
+        ← Back to Projects
+    </a>
+
+    <div class="project-box">
+
+        <div class="project-header">
+
+            <span class="category">Web Development</span>
+
+            <h1>Landing Page Development</h1>
+
+            <p class="company">
+                🏢 Nova Digital
+            </p>
+
+        </div>
+
+        <div class="content">
+
+            <!-- Project Description -->
+
+            <div>
+
+                <div class="section">
+
+                    <h2>About This Project</h2>
+
+                    <p>
+                        We are looking for motivated students to work on a
+                        real-world website landing page development project.
+                        The selected student will help create a modern,
+                        responsive and user-friendly landing page for our
+                        digital platform.
+                    </p>
+
+                </div>
+
+                <div class="section">
+
+                    <h2>Responsibilities</h2>
+
+                    <p>
+                        • Develop a responsive landing page.<br><br>
+                        • Create clean and structured HTML layouts.<br><br>
+                        • Implement styling using CSS.<br><br>
+                        • Ensure mobile compatibility.<br><br>
+                        • Submit the completed project within the deadline.
+                    </p>
+
+                </div>
+
+                <div class="section">
+
+                    <h2>Required Skills</h2>
+
+                    <div class="skills">
+
+                        <span class="skill">HTML</span>
+                        <span class="skill">CSS</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">Responsive Design</span>
+
+                    </div>
+
+                </div>
+
+                <div class="section">
+
+                    <h2>Project Outcome</h2>
+
+                    <p>
+                        A completed responsive landing page that meets
+                        the business requirements and can be used as
+                        a practical portfolio project.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Project Information -->
+
+            <div>
+
+                <div class="info-card">
+
+                    <div class="info-item">
+                        <small>Stipend</small>
+                        <strong class="stipend">₹3,000</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Duration</small>
+                        <strong>2 Weeks</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Students Required</small>
+                        <strong>2 Students</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Category</small>
+                        <strong>Web Development</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Application Deadline</small>
+                        <strong>30 December 2026</strong>
+                    </div>
+
+                    <a href="/apply/1" class="apply-btn">
+                        Apply for Project →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

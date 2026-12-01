@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Project | MicroIntern</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1120;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #121d32;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #263550;
+        }
+
+        h1 {
+            color: #7e9aff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab6cb;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #34445f;
+            background: #0b1120;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #7995ff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .row {
+            display: flex;
+            gap: 18px;
+        }
+
+        .row > div {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: #6687ff;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4f70e8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #a9bbff;
+            text-decoration: none;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 22px;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+    <h1>Post a New Project 🚀</h1>
+
+    <p class="subtitle">
+        Create a micro-internship opportunity and find talented students.
+    </p>
+
+    <form method="POST" action="/post-project">
+
+        <label>Project Title</label>
+        <input
+            type="text"
+            name="title"
+            placeholder="e.g. Website Landing Page Design"
+            required
+        >
+
+        <label>Project Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Web Development</option>
+            <option>App Development</option>
+            <option>UI/UX Design</option>
+            <option>Data Analytics</option>
+            <option>Artificial Intelligence</option>
+            <option>Content Writing</option>
+            <option>Digital Marketing</option>
+            <option>Graphic Design</option>
+            <option>Research</option>
+            <option>Other</option>
+        </select>
+
+        <label>Project Description</label>
+        <textarea
+            name="description"
+            placeholder="Describe your project, tasks and expected outcome..."
+            required
+        ></textarea>
+
+        <label>Required Skills</label>
+        <input
+            type="text"
+            name="skills"
+            placeholder="Python, HTML, CSS, SQL..."
+            required
+        >
+
+        <div class="row">
+
+            <div>
+                <label>Project Duration</label>
+                <select name="duration" required>
+                    <option value="">Select Duration</option>
+                    <option>1 Week</option>
+                    <option>2 Weeks</option>
+                    <option>3 Weeks</option>
+                    <option>1 Month</option>
+                    <option>2 Months</option>
+                    <option>3 Months</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Stipend (₹)</label>
+                <input
+                    type="number"
+                    name="stipend"
+                    min="0"
+                    placeholder="0 for unpaid"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div>
+                <label>Students Required</label>
+                <input
+                    type="number"
+                    name="students_required"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Application Deadline</label>
+                <input
+                    type="date"
+                    name="deadline"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="submit">Publish Project 🚀</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

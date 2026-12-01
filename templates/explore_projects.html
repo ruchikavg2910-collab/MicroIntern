@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Projects | MicroIntern</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101a2d;
+    border-bottom: 1px solid #263550;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #7995ff;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    margin-left: 22px;
+}
+
+/* Main */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 40px auto;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #aab6cb;
+}
+
+/* Search */
+
+.search-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-section input,
+.search-section select {
+    padding: 14px;
+    background: #121d32;
+    border: 1px solid #30415d;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.search-section input {
+    flex: 1;
+}
+
+.search-section select {
+    width: 220px;
+}
+
+/* Projects Grid */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: #121d32;
+    border: 1px solid #273852;
+    border-radius: 16px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: #7894ff;
+}
+
+.category {
+    display: inline-block;
+    background: #202f4c;
+    color: #8da7ff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.project-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.company {
+    color: #9eacc2;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.description {
+    color: #b3bfd2;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.skill {
+    padding: 7px 10px;
+    background: #1b2940;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #c6d3e8;
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    color: #c0ccdf;
+    font-size: 14px;
+}
+
+.stipend {
+    font-size: 20px;
+    font-weight: bold;
+    color: #7ee0b5;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.card-buttons a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.details-btn {
+    border: 1px solid #465675;
+    color: white;
+}
+
+.apply-btn {
+    background: #6687ff;
+    color: white;
+}
+
+.card-buttons a:hover {
+    opacity: 0.85;
+}
+
+/* Empty message */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 50px;
+    color: #9eacc2;
+}
+
+/* Responsive */
+
+@media(max-width:1000px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-section select {
+        width: 100%;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MicroIntern</div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/my-applications">Applications</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>Explore Micro-Internships 🚀</h1>
+
+        <p>
+            Discover real projects, build skills and gain practical experience.
+        </p>
+
+    </div>
+
+    <!-- Search and Filter -->
+
+    <div class="search-section">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search projects, skills or keywords..."
+        >
+
+        <select id="categoryFilter">
+
+            <option value="">All Categories</option>
+            <option value="web development">Web Development</option>
+            <option value="app development">App Development</option>
+            <option value="ui/ux design">UI/UX Design</option>
+            <option value="data analytics">Data Analytics</option>
+            <option value="artificial intelligence">Artificial Intelligence</option>
+            <option value="content writing">Content Writing</option>
+            <option value="digital marketing">Digital Marketing</option>
+            <option value="graphic design">Graphic Design</option>
+            <option value="research">Research</option>
+
+        </select>
+
+    </div>
+
+    <!-- Project Cards -->
+
+    <div class="project-grid" id="projectGrid">
+
+        <!-- Project 1 -->
+
+        <div class="project-card" data-category="web development">
+
+            <span class="category">Web Development</span>
+
+            <h2>Landing Page Development</h2>
+
+            <p class="company">🏢 Nova Digital</p>
+
+            <p class="description">
+                Build a modern and responsive landing page for a growing
+                digital business with clean UI and mobile compatibility.
+            </p>
+
+            <div class="skills">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 2 Weeks</span>
+                <span>👥 2 Students</span>
+            </div>
+
+            <div class="stipend">₹3,000</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/1" class="details-btn">Details</a>
+                <a href="/apply/1" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+        <!-- Project 2 -->
+
+        <div class="project-card" data-category="data analytics">
+
+            <span class="category">Data Analytics</span>
+
+            <h2>Sales Data Analysis</h2>
+
+            <p class="company">🏢 DataSphere</p>
+
+            <p class="description">
+                Analyze sales data, identify trends and create meaningful
+                visual reports for business decision-making.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">Excel</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 3 Weeks</span>
+                <span>👥 1 Student</span>
+            </div>
+
+            <div class="stipend">₹2,500</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/2" class="details-btn">Details</a>
+                <a href="/apply/2" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+        <!-- Project 3 -->
+
+        <div class="project-card" data-category="ui/ux design">
+
+            <span class="category">UI/UX Design</span>
+
+            <h2>Mobile App UI Design</h2>
+
+            <p class="company">🏢 Pixel Studio</p>
+
+            <p class="description">
+                Design intuitive mobile application screens and create a
+                consistent user experience using modern design principles.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Figma</span>
+                <span class="skill">UI Design</span>
+                <span class="skill">Wireframing</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 1 Week</span>
+                <span>👥 2 Students</span>
+            </div>
+
+            <div class="stipend">₹1,500</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/3" class="details-btn">Details</a>
+                <a href="/apply/3" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+        <!-- Project 4 -->
+
+        <div class="project-card" data-category="artificial intelligence">
+
+            <span class="category">Artificial Intelligence</span>
+
+            <h2>AI Chatbot Research</h2>
+
+            <p class="company">🏢 TechNova Labs</p>
+
+            <p class="description">
+                Research chatbot functionality and help create a basic
+                intelligent chatbot prototype for customer support.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">AI</span>
+                <span class="skill">Flask</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 1 Month</span>
+                <span>👥 1 Student</span>
+            </div>
+
+            <div class="stipend">₹5,000</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/4" class="details-btn">Details</a>
+                <a href="/apply/4" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+        <!-- Project 5 -->
+
+        <div class="project-card" data-category="content writing">
+
+            <span class="category">Content Writing</span>
+
+            <h2>Blog Content Creation</h2>
+
+            <p class="company">🏢 Creative Hub</p>
+
+            <p class="description">
+                Write engaging blog articles, research topics and create
+                informative content for a digital platform.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Writing</span>
+                <span class="skill">Research</span>
+                <span class="skill">SEO</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 2 Weeks</span>
+                <span>👥 2 Students</span>
+            </div>
+
+            <div class="stipend">₹1,000</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/5" class="details-btn">Details</a>
+                <a href="/apply/5" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+        <!-- Project 6 -->
+
+        <div class="project-card" data-category="digital marketing">
+
+            <span class="category">Digital Marketing</span>
+
+            <h2>Social Media Campaign</h2>
+
+            <p class="company">🏢 GrowthCraft</p>
+
+            <p class="description">
+                Plan a social media campaign, research the target audience
+                and create a strategy to improve brand engagement.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Instagram</span>
+                <span class="skill">Marketing</span>
+                <span class="skill">Content Strategy</span>
+            </div>
+
+            <div class="project-info">
+                <span>⏳ 2 Weeks</span>
+                <span>👥 1 Student</span>
+            </div>
+
+            <div class="stipend">₹2,000</div>
+
+            <div class="card-buttons">
+                <a href="/project-details/6" class="details-btn">Details</a>
+                <a href="/apply/6" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h2>No projects found 😕</h2>
+        <p>Try searching with another keyword or category.</p>
+    </div>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const projectCards = document.querySelectorAll(".project-card");
+const noResults = document.getElementById("noResults");
+
+function filterProjects() {
+
+    const searchValue = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value.toLowerCase();
+
+    let visibleCount = 0;
+
+    projectCards.forEach(card => {
+
+        const cardText = card.innerText.toLowerCase();
+        const cardCategory = card.dataset.category.toLowerCase();
+
+        const matchesSearch = cardText.includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "" ||
+            cardCategory === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+
+            card.style.display = "";
+            visibleCount++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+searchInput.addEventListener("input", filterProjects);
+
+categoryFilter.addEventListener("change", filterProjects);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Registration | MicroIntern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #4f46e5;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4f46e5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: #111827;
+            border: none;
+            color: white;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #374151;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+        }
+
+        .bottom a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">Micro<span>Intern</span></div>
+
+    <h1>Business Registration 🏢</h1>
+
+    <p class="subtitle">
+        Register your business to post projects and discover talented students.
+    </p>
+
+    <form action="/business-signup" method="POST">
+
+        <h3 class="section-title">Business Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Business / Company Name *</label>
+                <input type="text" name="company_name" placeholder="Enter company name" required>
+            </div>
+
+            <div class="field">
+                <label>Contact Person *</label>
+                <input type="text" name="contact_person" placeholder="Full name" required>
+            </div>
+
+            <div class="field">
+                <label>Business Email *</label>
+                <input type="email" name="email" placeholder="Business email" required>
+            </div>
+
+            <div class="field">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" placeholder="Phone number" required>
+            </div>
+
+            <div class="field">
+                <label>Password *</label>
+                <input type="password" name="password" placeholder="Create password" required minlength="8">
+            </div>
+
+            <div class="field">
+                <label>Confirm Password *</label>
+                <input type="password" name="confirm_password" placeholder="Confirm password" required minlength="8">
+            </div>
+
+        </div>
+
+
+        <h3 class="section-title">Company Details</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Industry *</label>
+                <select name="industry" required>
+                    <option value="">Select Industry</option>
+                    <option>Information Technology</option>
+                    <option>Education</option>
+                    <option>Healthcare</option>
+                    <option>Finance</option>
+                    <option>Marketing</option>
+                    <option>Retail</option>
+                    <option>Manufacturing</option>
+                    <option>Startup</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Company Size *</label>
+                <select name="company_size" required>
+                    <option value="">Select Company Size</option>
+                    <option>1-10 Employees</option>
+                    <option>11-50 Employees</option>
+                    <option>51-200 Employees</option>
+                    <option>201-500 Employees</option>
+                    <option>500+ Employees</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Location *</label>
+                <input type="text" name="location" placeholder="City, State" required>
+            </div>
+
+            <div class="field">
+                <label>Company Website</label>
+                <input type="url" name="website" placeholder="https://example.com">
+            </div>
+
+            <div class="field">
+                <label>Registration Number (Optional)</label>
+                <input type="text" name="registration_number" placeholder="Business registration number">
+            </div>
+
+            <div class="field full">
+                <label>Company Description *</label>
+                <textarea name="description" placeholder="Tell us about your business..." required></textarea>
+            </div>
+
+        </div>
+
+
+        <h3 class="section-title">Business Profile</h3>
+
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>What type of projects do you offer?</label>
+                <textarea name="project_details" placeholder="Describe the type of work or projects students may work on..."></textarea>
+            </div>
+
+        </div>
+
+
+        <button type="submit" class="submit-btn">
+            Create Business Account
+        </button>
+
+    </form>
+
+    <div class="bottom">
+        Already registered?
+        <a href="/login">Login</a>
+        <br><br>
+        <a href="/signup">← Back to Signup</a>
+    </div>
+
+</div>
+
+</body>
+</html>
