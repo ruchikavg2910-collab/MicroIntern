@@ -1668,8 +1668,8 @@ def skill_analysis():
 # FINAL APPLICATION RUN
 # =========================================================
 
+# Initialize database for both local and Render server
+init_db()
+
 if __name__ == "__main__":
-
-    init_db()
-
     app.run(debug=True)
